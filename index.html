@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A voice in a QR code</title>
+<meta name="description" content="This QR code contains a whole AI voice: 8,979 numbers in 2,795 bytes.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>This QR code can talk.</h1>
+    <p>It holds a whole AI voice: 8,979 numbers in 2,795 bytes. No recording, no voice server.</p>
+  </header>
+
+  <div class="stage">
+    <figure>
+      <img id="qr" src="assets/voice-qr.png" width="1480" height="1480" alt="QR code containing the AI voice">
+      <figcaption>
+        <button id="read" class="quiet">Read this QR code</button>
+        <label class="quiet button">Use a QR image<input id="file" type="file" accept="image/*"></label>
+      </figcaption>
+    </figure>
+
+    <section>
+      <p id="status" role="status">The voice is still inside the QR code.</p>
+      <label for="text">What should it say?</label>
+      <textarea id="text" rows="4" maxlength="400">Hello! You just scanned my voice. Every number I need to speak was inside that QR code.</textarea>
+      <button id="speak">Speak</button>
+      <canvas id="wave" width="1200" height="200" hidden></canvas>
+      <audio id="audio" controls hidden></audio>
+      <p id="note" class="small"></p>
+      <a id="save" class="small" download="qr-voice.wav" hidden>Download the audio</a>
+    </section>
+  </div>
+
+  <section class="facts">
+    <div>
+      <h2>Inside the QR code</h2>
+      <p>The trained voice. It decides how long each sound lasts, its pitch and its tone.</p>
+    </div>
+    <div>
+      <h2>On this page</h2>
+      <p>The program that reads the code, an English pronunciation dictionary, and the maths that turns the voice's decisions into sound.</p>
+    </div>
+    <div>
+      <h2>On a server</h2>
+      <p>Only the files of this website. What you type stays on your device.</p>
+    </div>
+  </section>
+
+  <footer class="small">
+    Made by polyfdor. Voice model and speech engine by
+    <a href="https://github.com/Ampixa/sanoTTS">Ampixa Labs (sanoTTS)</a>. English only, non-commercial demo.
+  </footer>
+</main>
+<script src="src/vendor/jsQR.js" defer></script>
+<script src="src/app.js" type="module"></script>
+</body>
+</html>

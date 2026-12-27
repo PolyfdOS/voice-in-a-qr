@@ -1,0 +1,34 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #000; font: 400 18px/1.5 Fredoka, system-ui, sans-serif; }
+main { max-width: 1120px; margin: 0 auto; padding: 48px 24px; }
+h1 { font-size: clamp(38px, 7vw, 76px); line-height: 1.05; font-weight: 600; margin: 0 0 12px; }
+h2 { font-size: 20px; font-weight: 600; margin: 0 0 4px; }
+p { margin: 0; }
+header p { font-size: 22px; max-width: 34em; }
+.stage { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin: 40px 0 56px; align-items: start; }
+.stage > * { min-width: 0; margin: 0; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+#status { font-weight: 600; font-size: 22px; margin-bottom: 24px; }
+textarea { display: block; width: 100%; margin: 6px 0 14px; padding: 14px; font: inherit; color: inherit;
+  background: #fff; border: 2px solid #000; border-radius: 14px; resize: vertical; }
+button, .button { font: 600 18px/1 Fredoka, system-ui, sans-serif; padding: 16px 28px; border-radius: 999px;
+  border: 2px solid #000; background: #000; color: #fff; cursor: pointer; }
+button:active, .button:active { transform: scale(.97); }
+button:disabled { opacity: .4; cursor: default; }
+.quiet { background: #fff; color: #000; font-size: 16px; padding: 12px 20px; }
+.button { position: relative; overflow: hidden; }
+.button input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0; }
+:focus-visible, .button:focus-within { outline: 3px solid #000; outline-offset: 3px; }
+canvas { display: block; width: 100%; height: 100px; margin-top: 24px; }
+audio { display: block; width: 100%; margin-top: 12px; }
+[hidden] { display: none; }
+.small { font-size: 15px; margin-top: 12px; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; border-top: 2px solid #000; padding-top: 28px; }
+a { color: inherit; }
+footer { margin-top: 48px; }
+@media (max-width: 760px) {
+  main { padding: 28px 18px; }
+  .stage, .facts { grid-template-columns: 1fr; }
+  .stage section { order: -1; }
+}
